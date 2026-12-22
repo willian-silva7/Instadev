@@ -1,0 +1,33 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Arquivos de compilação
+**/build/
+
+# Chaves de assinatura Android
+*.jks
+*.keystore
+*.p12
+
+# Arquivos de ambiente e credenciais
+.env
+.env.*
+*.pem
+*.key
+
+# Arquivos locais do Android Studio
+.idea/shelf/
+.idea/tasks.xml
