@@ -1,5 +1,6 @@
 package com.fibp.instadev.view.auth.login
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -39,7 +41,7 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
     Scaffold { padding ->
         Column(
             Modifier
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(padding)
                 .padding(horizontal = 24.dp)
                 .fillMaxSize(),
@@ -48,49 +50,54 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
             Text(
                 text = "Português (Brasil)",
                 modifier = Modifier.padding(top = 22.dp),
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onBackground
             )
             Spacer(Modifier.weight(1f))
             Image(
                 modifier = Modifier.size(56.dp),
                 painter = painterResource(R.drawable.ic_launcher_foreground),
-                contentDescription = "logo header"
+                contentDescription = "InstaDev logo header"
             )
             Spacer(Modifier.weight(1f))
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(30),
                 value = uiState.email,
-                label = {Text("Usuário ou correio eletronico")},
+                label = {Text("Usuário ou correio eletronico", color = MaterialTheme.colorScheme.onBackground)},
                 onValueChange = { loginViewModel.onEmailChanged(it) })
             Spacer(Modifier.height(12.dp))
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(30),
                 value = uiState.password,
-                label = {Text("Senha")},
+                label = {Text("Senha", color = MaterialTheme.colorScheme.onBackground)},
                 onValueChange = { loginViewModel.onPasswordChanged(it) })
             Spacer(Modifier.height(10.dp))
 
             Button(
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(contentColor = Color.White , containerColor = Color.Magenta),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                ),
                 onClick = {},
-                enabled = false) {
+                enabled = uiState.isLoginEnabled) {
                 Text(
                     text = "Inicar sessão",
-                    modifier = Modifier.padding(vertical = 4.dp)
+                    modifier = Modifier.padding(vertical = 4.dp),
+                    color = MaterialTheme.colorScheme.onPrimary
                 )
             }
-            TextButton(onClick = {}) { Text("Esqueceu a senha?") }
+            TextButton(onClick = {}) { Text("Esqueceu a senha?", color = MaterialTheme.colorScheme.onSurfaceVariant) }
             Spacer(Modifier.weight(1.3f))
             OutlinedButton(
-                modifier = Modifier.fillMaxWidth(), onClick = {}) { Text("Criar nova conta") }
-
+                modifier = Modifier.fillMaxWidth(), onClick = {},
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary))
+            { Text("Criar nova conta", color = MaterialTheme.colorScheme.primary) }
             Icon(
                 modifier = Modifier.width(60.dp).padding(vertical = 22.dp),
                 painter = painterResource(R.drawable.ic_launcher_background),
-                contentDescription = "icone de login"
+                contentDescription = "icone de login",
+                tint = MaterialTheme.colorScheme.onBackground
             )
         }
     }
