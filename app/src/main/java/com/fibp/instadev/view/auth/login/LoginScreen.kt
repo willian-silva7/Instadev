@@ -81,7 +81,9 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
                 onClick = {},
-                enabled = uiState.isLoginEnabled) {
+                enabled = uiState.isLoginEnabled,
+                shape = MaterialTheme.shapes.extraLarge
+            ) {
                 Text(
                     text = "Inicar sessão",
                     modifier = Modifier.padding(vertical = 4.dp),
