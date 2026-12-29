@@ -50,7 +50,8 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
             Text(
                 text = "Português (Brasil)",
                 modifier = Modifier.padding(top = 22.dp),
-                color = MaterialTheme.colorScheme.onBackground
+                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.bodyLarge
             )
             Spacer(Modifier.weight(1f))
             Image(
@@ -87,7 +88,12 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             }
-            TextButton(onClick = {}) { Text("Esqueceu a senha?", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            TextButton(onClick = {}) {
+                Text(
+                    "Esqueceu a senha?",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Spacer(Modifier.weight(1.3f))
             OutlinedButton(
                 modifier = Modifier.fillMaxWidth(), onClick = {},
