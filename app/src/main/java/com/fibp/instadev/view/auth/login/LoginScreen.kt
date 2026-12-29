@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fibp.instadev.R
+import com.fibp.instadev.view.core.components.InstaButton
+import com.fibp.instadev.view.core.components.InstaText
 
 @Preview
 @Composable
@@ -47,10 +49,9 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
+            InstaText(
                 text = "Português (Brasil)",
                 modifier = Modifier.padding(top = 22.dp),
-                color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.bodyLarge
             )
             Spacer(Modifier.weight(1f))
@@ -64,35 +65,26 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(30),
                 value = uiState.email,
-                label = {Text("Usuário ou correio eletronico", color = MaterialTheme.colorScheme.onBackground)},
+                label = {InstaText(text = "Usuário ou correio eletronico")},
                 onValueChange = { loginViewModel.onEmailChanged(it) })
             Spacer(Modifier.height(12.dp))
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(30),
                 value = uiState.password,
-                label = {Text("Senha", color = MaterialTheme.colorScheme.onBackground)},
+                label = {InstaText(text = "Senha")},
                 onValueChange = { loginViewModel.onPasswordChanged(it) })
             Spacer(Modifier.height(10.dp))
 
-            Button(
+            InstaButton(
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary
-                ),
                 onClick = {},
                 enabled = uiState.isLoginEnabled,
-                shape = MaterialTheme.shapes.extraLarge
-            ) {
-                Text(
-                    text = "Inicar sessão",
-                    modifier = Modifier.padding(vertical = 4.dp),
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            }
+                text = "Iniciar Sessão"
+            )
             TextButton(onClick = {}) {
-                Text(
-                    "Esqueceu a senha?",
+                InstaText(
+                    text = "Esqueceu a senha?",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -100,7 +92,7 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
             OutlinedButton(
                 modifier = Modifier.fillMaxWidth(), onClick = {},
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary))
-            { Text("Criar nova conta", color = MaterialTheme.colorScheme.primary) }
+            { InstaText(text = "Criar nova conta", color = MaterialTheme.colorScheme.primary) }
             Icon(
                 modifier = Modifier.width(60.dp).padding(vertical = 22.dp),
                 painter = painterResource(R.drawable.ic_launcher_background),
