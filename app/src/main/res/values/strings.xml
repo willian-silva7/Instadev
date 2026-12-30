@@ -9,4 +9,13 @@
     <string name="login_screen_button_login">Iniciar Sessão</string>
     <string name="login_screen_button_register">Criar uma nova conta</string>
     <string name="login_screen_text_forgot_password">Esqueceu a senha?</string>
+
+<!--    Telefone Scrren -->
+    <string name="fone_screen_title">Qual é o teu número de telefone?</string>
+    <string name="fone_screen_subtitle">Introduza seu número de telefone de contato. Ninguém o verá em seu perfil</string>
+    <string name="fone_screen_textfield_label">Número de Telefone</string>
+    <string name="fone_screen_label_warning">Pode ser que receba a nossa mensagem por whatsapp e por SMS por motivo de segurança e para iniciar a sessão</string>
+    <string name="fone_screen_button_next">Prosseguir</string>
+    <string name="fone_screen_outlinebutton_register_with_email">Registrar com Correio Eletronico</string>
+    <string name="fone_screen_textbutton_search_my_account">Buscar minha Conta</string>
 </resources>

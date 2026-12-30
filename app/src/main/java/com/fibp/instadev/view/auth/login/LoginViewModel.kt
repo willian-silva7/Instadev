@@ -27,11 +27,12 @@ class LoginViewModel : ViewModel() {
 
     private fun verifyLogin() {
         val enabledLogin =
-            isEmailValid(_uiState.value.email) && isPasswordValid(_uiState.value.password)
+            isEmailValid(_uiState.value.email) &&
+                    isPasswordValid(_uiState.value.password)
+
         _uiState.update {
-            it.copy(isLoading = enabledLogin)
+            it.copy(isLoginEnabled = enabledLogin)
         }
-        verifyLogin()
     }
 
     private fun isEmailValid(email: String): Boolean =

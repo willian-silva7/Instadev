@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fibp.instadev.ui.theme.InstaDevTheme
+import com.fibp.instadev.view.auth.login.LoginFoneNumber
 import com.fibp.instadev.view.core.navigation.NavigationWrapper
 
 // Preview function to display the Greeting composable in Android Studio's preview
@@ -38,7 +39,7 @@ class MainActivity : ComponentActivity() {
         // Set the content of the activity using Jetpack Compose
         setContent {
             InstaDevTheme {
-                NavigationWrapper()
+                LoginFoneNumber()
             }
         }
     }

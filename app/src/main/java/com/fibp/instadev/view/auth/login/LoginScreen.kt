@@ -58,7 +58,7 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
             Spacer(Modifier.weight(1f))
             Image(
                 modifier = Modifier.size(56.dp),
-                painter = painterResource(R.drawable.ic_launcher_foreground),
+                painter = painterResource(R.drawable.ic_instagram),
                 contentDescription = "InstaDev logo header"
             )
             Spacer(Modifier.weight(1f))
@@ -96,7 +96,7 @@ fun LoginScreen(loginViewModel: LoginViewModel = viewModel()) {
             { InstaText(text = stringResource(R.string.login_screen_button_register), color = MaterialTheme.colorScheme.primary) }
             Icon(
                 modifier = Modifier.width(60.dp).padding(vertical = 22.dp),
-                painter = painterResource(R.drawable.ic_launcher_background),
+                painter = painterResource(R.drawable.ic_loop),
                 contentDescription = "icone de login",
                 tint = MaterialTheme.colorScheme.onBackground
             )
